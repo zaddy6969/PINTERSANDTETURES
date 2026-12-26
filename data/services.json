@@ -6,7 +6,7 @@
     "category": "painting",
     "image": 3,
     "heading": "Colour that feels<br>like home.",
-    "description": "A considered palette can change the way a room feels. Explore interior painting for bedrooms, living rooms and workspaces, from a quiet refresh to a playful accent.",
+    "description": "We help you choose colours in the light of your room, cover floors and furniture, then prepare and paint the walls. Choose a single accent wall or repaint the whole home.",
     "points": [
       "Room and full-home painting",
       "Colour and finish selection",
@@ -14,16 +14,18 @@
     ],
     "lead": "Fresh colour. A more personal space.",
     "enquiry": "Interior painting",
-    "summary": "Fresh colour for your home or workspace."
+    "summary": "Wall preparation and fresh colour for rooms or full homes.",
+    "rate": "\u20b914\u2013\u20b926",
+    "factors": "wall condition, paint and finish"
   },
   {
     "slug": "exterior-painting",
     "name": "Exterior painting",
     "short": "Exteriors",
     "category": "exteriors",
-    "image": 10,
+    "image": 49,
     "heading": "A better first<br>impression.",
-    "description": "Bring a fresh perspective to the outside of your home. Discuss your existing surfaces, colour combinations and preparation needs before choosing the right finish.",
+    "description": "Choose shades for the walls, balconies and window frames. We clean the surface, fill minor cracks and apply primer and weather-resistant paint.",
     "points": [
       "Residential exterior painting",
       "Surface assessment and preparation",
@@ -31,7 +33,9 @@
     ],
     "lead": "Thoughtful finishes, from the outside in.",
     "enquiry": "Exterior painting",
-    "summary": "A fresh, well-finished exterior."
+    "summary": "Weather-resistant paint for facades, balconies and trims.",
+    "rate": "\u20b916\u2013\u20b926",
+    "factors": "repairs, paint and building access"
   },
   {
     "slug": "wall-textures",

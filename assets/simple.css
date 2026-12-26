@@ -3,3 +3,143 @@
 @media(max-width:800px){.hero{gap:30px}.hero h1{font-size:45px}.hero-photo img{height:280px}.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-main{gap:35px}.brand span{font-size:10px}.header nav{gap:22px}}
 @media(max-width:600px){.wrap{width:88%}.header-inner{height:72px}.brand img{width:43px;height:44px}.brand span{font-size:10px}.menu-toggle{display:block}.header nav{display:none;position:absolute;top:72px;left:0;right:0;padding:22px 6%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;gap:20px}.header nav.open{display:flex}.hero{grid-template-columns:1fr;gap:22px;padding-top:26px;padding-bottom:24px}.hero h1{font-size:45px}.hero p:not(.eyebrow){font-size:14px;margin:18px 0 23px}.eyebrow{font-size:9px;margin-bottom:18px}.hero-photo img{height:210px}.section{padding-top:28px;padding-bottom:28px}h1{font-size:42px}h2{font-size:31px}.section-heading{margin-bottom:23px}.section-heading .text-link{font-size:12px}.services-grid{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}.service-card{border:0;border-bottom:1px solid var(--line);padding:15px 0;background:none;border-radius:0}.service-card h3{font-size:16px}.service-card p{max-width:none;font-size:12px;margin-top:5px}.photos{gap:22px 13px}.photo>span{font-size:11px;margin-top:8px}.photo img{height:clamp(120px,38vw,190px)}.page-intro>p{font-size:14px;margin-bottom:26px}.filters{gap:7px;margin-bottom:24px}.filters button{font-size:12px;padding:9px 13px}.footer-main{grid-template-columns:1fr;gap:31px}.contact-details h2{font-size:29px}.footer-main p{margin:14px 0 10px}.footer-bottom{margin-top:28px}footer{padding-top:35px}.viewer-stage img{height:58svh}.viewer-bottom{display:block;padding:16px}.viewer-bottom h2{font-size:15px;margin-bottom:14px}.viewer-bottom .button{width:100%}.viewer-stage button{width:38px;height:38px}.consultation h2{font-size:28px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Painting services */
+.rate-line {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #815d30;
+  font-weight: 600;
+}
+.painting-intro {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: clamp(36px, 6vw, 86px);
+  align-items: center;
+  margin-bottom: 44px;
+}
+.painting-intro p {
+  margin: 16px 0;
+  max-width: 520px;
+  color: #52616c;
+}
+.estimate {
+  padding: 23px 28px;
+  background: #f0f1ec;
+  border-left: 3px solid var(--gold);
+}
+.estimate h2 {font: 500 28px/1.25 'DM Sans', Arial, sans-serif}
+.estimate h2 span {
+  display: block;
+  color: #52616c;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.estimate h2 small {font-size: 14px; letter-spacing: 0}
+.estimate p {margin: 9px 0 17px; font-size: 13px}
+.estimate .button {min-height: 44px; padding: 11px 17px; gap: 0}
+.examples {font-size: 32px; margin-bottom: 20px}
+.examples + .photos:has([data-service="exterior-painting"]),
+.filters:has([data-filter="exterior-painting"][aria-pressed=true]) + .photos {
+  grid-template-columns: repeat(4, minmax(0,1fr));
+}
+.examples + .photos .photo[data-service="exterior-painting"] img,
+.filters:has([data-filter="exterior-painting"][aria-pressed=true]) + .photos img {
+  aspect-ratio: 4/5;
+  height: auto;
+}
+.photo[data-project="48"] img {object-position: 48% 85%}
+.photo[data-project="49"] img {object-position: 50% 40%}
+
+/* Painting stages */
+#process {padding-bottom: 52px}
+#process .section-heading {margin-bottom: 14px; flex-wrap: wrap; gap: 10px 20px}
+.stage-tabs {
+  display: flex;
+  gap: 32px;
+  border-bottom: 1px solid #d3d9d7;
+  margin-bottom: 24px;
+}
+.stage-tabs button {
+  position: relative;
+  background: none;
+  padding: 13px 0;
+  font-size: 15px;
+  color: #52616c;
+}
+.stage-tabs button:hover {color: #815d30}
+.stage-tabs button[aria-selected=true] {font-weight: 600; color: var(--ink)}
+.stage-tabs button[aria-selected=true]::after {
+  content: '';
+  height: 3px;
+  background: var(--gold);
+  position: absolute;
+  inset: auto 0 -1px;
+}
+.stage-name {margin: 24px 0 16px}
+.stage:focus-visible {outline: 2px solid var(--gold); outline-offset: 6px}
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 24px 18px;
+}
+#stage-after .steps {grid-template-columns: repeat(3, minmax(0,1fr))}
+.steps img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  background: #e6e6df;
+  border-radius: 4px;
+}
+#stage-after img {aspect-ratio: 2.05}
+.steps img[src*="site-visit"] {object-position: center 24%}
+.steps img[src*="inspection"] {object-position: center 20%}
+.step-number {
+  display: block;
+  margin: 16px 0 5px;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #815d30;
+  font-weight: 600;
+}
+.steps h3 {font-size: 18px; font-weight: 600}
+.steps p {font-size: 14px; color: #52616c; margin: 7px 0 0}
+@media(max-width: 900px) {
+  .steps {grid-template-columns: repeat(2,minmax(0,1fr))}
+  #stage-after img {aspect-ratio: 1.55}
+  .painting-intro {grid-template-columns: 1fr 1fr; gap: 24px}
+  .estimate {padding: 21px}
+  .examples + .photos:has([data-service="exterior-painting"]),
+  .filters:has([data-filter="exterior-painting"][aria-pressed=true]) + .photos {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width: 700px) {
+  .header nav {gap: 16px}
+  #process {padding-bottom: 36px}
+  #process .section-heading {margin-bottom: 9px}
+  .stage-tabs {gap: 0; justify-content: space-between; margin-bottom: 21px}
+  .stage-tabs button {font-size: clamp(11px, 3.25vw, 14px)}
+  .steps, #stage-after .steps {grid-template-columns: 1fr; gap: 20px}
+  .steps li {display: grid; grid-template-columns: 31% 1fr; gap: 0 16px; align-content: start}
+  .steps img, #stage-after img {height: auto; aspect-ratio: 1; grid-row: 1/4; align-self: start}
+  .step-number {margin: 0 0 3px; font-size: 10px}
+  .steps h3 {font-size: 16px}
+  .steps p {font-size: 13px; line-height: 1.5; margin-top: 4px}
+  .painting-intro {grid-template-columns: 1fr; margin-bottom: 30px}
+  .painting-intro p {margin: 12px 0; font-size: 14px}
+  .estimate p {font-size: 13px; margin: 9px 0 16px}
+  .estimate h2 {font-size: 25px}
+  .rate-line {font-size: 12px; margin-top: 6px}
+  .examples {font-size: 28px}
+  .examples + .photos .photo > span {font-size: 12px}
+}

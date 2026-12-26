@@ -19,4 +19,49 @@ document.querySelector('#previous-photo').addEventListener('click',()=>move(-1))
 viewer.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();move(1);}if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}});
 viewer.addEventListener('click',e=>{if(e.target===viewer){const r=viewer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close();}});
 viewer.addEventListener('close',()=>{if(location.hash.startsWith('#PT-'))history.replaceState(null,'',location.pathname+location.search);if(lastTrigger&&!lastTrigger.hidden)lastTrigger.focus({preventScroll:true});});
-const requested=cards.find(c=>'#'+c.dataset.reference===location.hash);if(requested)open(requested);
+function showLinkedPhoto() {
+  const requested = cards.find(card => '#' + card.dataset.reference === location.hash);
+  if (requested) open(requested);
+  else if (viewer.open) viewer.close();
+}
+window.addEventListener('hashchange', showLinkedPhoto);
+showLinkedPhoto();
+
+// All stages remain readable as ordered lists without JavaScript.
+const stageTabs = document.querySelector('.stage-tabs');
+if (stageTabs) {
+  const tabs = Array.from(stageTabs.querySelectorAll('button'));
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  function selectStage(current) {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === current));
+      tab.tabIndex = i === current ? 0 : -1;
+      panels[i].hidden = i !== current;
+    });
+  }
+  stageTabs.setAttribute('role', 'tablist');
+  stageTabs.setAttribute('aria-label', 'Painting stages');
+  tabs.forEach((tab, i) => {
+    tab.setAttribute('role', 'tab');
+    panels[i].setAttribute('role', 'tabpanel');
+    panels[i].setAttribute('aria-labelledby', tab.id);
+    panels[i].tabIndex = 0;
+    panels[i].querySelector('.stage-name').hidden = true;
+    tab.addEventListener('click', () => selectStage(i));
+    tab.addEventListener('keydown', event => {
+      const targets = {
+        ArrowLeft: (i + tabs.length - 1) % tabs.length,
+        ArrowRight: (i + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      };
+      if (!Object.hasOwn(targets, event.key)) return;
+      event.preventDefault();
+      const target = targets[event.key];
+      selectStage(target);
+      tabs[target].focus();
+    });
+  });
+  selectStage(0);
+  stageTabs.hidden = false;
+}
