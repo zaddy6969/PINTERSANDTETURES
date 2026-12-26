@@ -12,12 +12,15 @@ SERVICES=[
  {'slug':'exterior-painting','name':'Exterior painting','short':'Exteriors','category':'exteriors','image':49,'heading':'A better first<br>impression.','description':'Choose shades for the walls, balconies and window frames. We clean the surface, fill minor cracks and apply primer and weather-resistant paint.','points':['Residential exterior painting','Surface assessment and preparation','Facade colour combinations'],'lead':'Thoughtful finishes, from the outside in.','enquiry':'Exterior painting'},
  {'slug':'wall-textures','name':'Decorative textures','short':'Textures','category':'textures','image':18,'heading':'More depth.<br>More character.','description':'Marble-inspired veining, architectural stone effects, ornamental patterns and softly textured surfaces. Find a direction in our work and talk to us about bringing it to your space.','points':['Marble and stone-inspired effects','Ornamental and metallic finishes','Feature walls and subtle textures'],'lead':'A surface worth a closer look.','enquiry':'Decorative textures'},
  {'slug':'wall-art','name':'Wall art & murals','short':'Wall art','category':'artwork','image':12,'heading':'Your wall.<br>A work of art.','description':'Explore devotional scenes, tree-inspired compositions and sculptural wall features. Share a reference or an idea and discuss the style, scale and surface with our team.','points':['Decorative and devotional artwork','Tree and nature-inspired compositions','Dimensional wall features'],'lead':'A personal statement, made part of the room.','enquiry':'Wall artwork'},
- {'slug':'wood-finishes','name':'Wood finishes','short':'Wood finishes','category':None,'image':None,'heading':'Details that bring<br>a space together.','description':'Explore finishing options for doors, frames and wooden features. Share the existing surface and the appearance you have in mind so we can discuss a suitable approach.','points':['Doors, frames and wooden features','Finish and colour consultation','Refinishing options'],'lead':'A considered finish for your wooden features.','enquiry':'Wood finishes'},
+ {'slug':'wood-finishes','name':'Wood finishes','short':'Wood finishes','category':'wood','image':64,'heading':'Details that bring<br>a space together.','description':'Explore finishing options for doors, frames and wooden features. Share the existing surface and the appearance you have in mind so we can discuss a suitable approach.','points':['Doors, frames and wooden features','Finish and colour consultation','Refinishing options'],'lead':'A considered finish for your wooden features.','enquiry':'Wood finishes'},
  {'slug':'wallpaper','name':'Wallpaper','short':'Wallpaper','category':'wallpaper','image':52,'heading':'A fresh layer<br>of personality.','description':'Discuss wall coverings for a feature wall or a complete room. Bring a pattern you love, your wall measurements and photographs of the space to start the conversation.','points':['Feature walls and room schemes','Pattern and colour selection','Wall preparation and installation'],'lead':'Pattern and colour, chosen around your room.','enquiry':'Wallpaper'}
 ]
 S={s['slug']:s for s in SERVICES}
 STYLES={'marble':'Marble effects','stone':'Stone & concrete','pattern':'Patterned finishes','subtle':'Subtle textures','metallic':'Gold details','special':'Sculptural textures'}
 ORDER=[27,49,28,52,39,29,38,46,55,30,31,40,41,48,59,32,34,35,60,36,37,44,50,33,18,12,51,42,17,3,61,25,21,24,53,20,23,26,54,6,47,2,56,7,8,11,57,1,45,14,58,15,16,19,62,22,5,9,63,43]
+# Keep wood photos in source order within the mixed portfolio.
+for offset, project in enumerate(p for p in DATA if p['service']=='wood-finishes'):
+ ORDER.insert(4 + offset * 6, project['id'])
 if len(ORDER) != len(DATA) or set(ORDER) != set(P):
  raise ValueError('The portfolio must include every project exactly once')
 from urllib.parse import quote
@@ -30,14 +33,16 @@ def contact(service='',label='Chat on WhatsApp'):
  return f'<a class="button" href="{whatsapp(service)}" target="_blank" rel="noopener">{label} <span aria-hidden="true"></span></a>'
 def image(i,eager=False):
  p=P[i]
- return f'<img src="{p["src"] if eager else p["thumbnail"]}" alt="{e(p["description"] if p["service"] in ("exterior-painting","wallpaper") else p["title"])}" width="{p["width"]}" height="{p["height"]}" loading="{"eager" if eager else "lazy"}" decoding="async" {"fetchpriority=high" if eager else ""}>'
+ return f'<img src="{p["src"] if eager else p["thumbnail"]}" alt="{e(p["description"] if p["service"] in ("exterior-painting","wallpaper","wood-finishes") else p["title"])}" width="{p["width"]}" height="{p["height"]}" loading="{"eager" if eager else "lazy"}" decoding="async" {"fetchpriority=high" if eager else ""}>'
 def card(i):
  p=P[i]
- layout = ' data-layout="wide"' if p['service']=='wallpaper' and p['width']>p['height'] else ''
+ layout = ' data-layout="wide"' if p['service'] in ('wallpaper','wood-finishes') and p['width']>p['height'] else ''
  return f'<button class="photo"{layout} data-project="{i}" data-service="{p["service"]}" data-full="{p["src"]}" data-title="{e(p["title"])}" data-reference="{p["reference"]}" aria-label="View {e(p["title"])}">{image(i)}<span>{e(p["title"])}</span></button>'
 def gallery(ids,filters=False,limit=12):
  buttons='<div class="filters" role="group" aria-label="Filter photos"><button data-filter="all" aria-pressed="true">All</button>'+''.join(f'<button data-filter="{s["slug"]}" aria-pressed="false">{s["short"]}</button>' for s in SERVICES if s['category'])+'</div>' if filters else ''
  variant = ' wallpaper-gallery' if not filters and ids and all(P[i]['service']=='wallpaper' for i in ids) else ''
+ if not filters and ids and all(P[i]['service']=='wood-finishes' for i in ids):
+  variant = ' wood-gallery'
  return buttons+f'<div class="photos{variant}" data-limit="{limit}">'+''.join(card(i) for i in ids)+'</div>'+('<button class="button secondary load-more" id="load-more">Show more photos</button>' if len(ids)>limit else '')
 def rate_line(service):
  if 'rate' not in service:
@@ -110,6 +115,8 @@ def painting_intro(service):
 def viewer():return '<dialog id="lightbox" aria-labelledby="photo-title"><div class="viewer-top"><span id="photo-counter" aria-live="polite"></span><button id="close-photo" aria-label="Close photo">×</button></div><div class="viewer-stage"><button id="previous-photo" aria-label="Previous photo">←</button><img id="lightbox-image" alt=""><button id="next-photo" aria-label="Next photo">→</button></div><div class="viewer-bottom"><h2 id="photo-title"></h2><a id="ask-photo" class="button" href="https://wa.me/917026193396" target="_blank" rel="noopener">Ask about this finish </a></div></dialog>'
 def page(title,description,body,path='/',share_image=27):
  extra_css = '<link rel="stylesheet" href="/assets/wallpaper.css">' if path in ('/services/wallpaper/', '/projects/') else ''
+ if path in ('/services/wood-finishes/', '/projects/'):
+  extra_css += '<link rel="stylesheet" href="/assets/wood.css">'
  header=(ROOT/'templates/header.html').read_text();footer=(ROOT/'templates/footer.html').read_text()
  schema={'@context':'https://schema.org','@type':'HousePainter','name':'Painters & Textures','url':'https://paintersandtextures.com','telephone':'+917026193396','email':'paintersandtextures@gmail.com','address':{'@type':'PostalAddress','streetAddress':'84/2, 4th Cross, LG Ramanna Layout, Rajarajeshwari Nagar, Laggere','addressLocality':'Bengaluru','addressRegion':'Karnataka','addressCountry':'IN'}}
  return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142b3f"><title>{e(title)} | Painters & Textures</title><meta name="description" content="{e(description)}"><link rel="canonical" href="https://paintersandtextures.com{path}"><meta property="og:title" content="{e(title)} | Painters & Textures"><meta property="og:description" content="{e(description)}"><meta property="og:image" content="https://paintersandtextures.com{P[share_image]["src"]}"><link rel="icon" href="/assets/pt-logo.png"><link rel="stylesheet" href="/assets/simple.css?v={VER}">{extra_css}<script src="/assets/simple.js?v={VER}" defer></script><script type="application/ld+json">{json.dumps(schema)}</script></head><body id="top">'+header+'<main id="main">'+body+'</main>'+footer+viewer()+'</body></html>'
@@ -129,10 +136,10 @@ for s in SERVICES:
   body+=f'<h2 class="examples">{s["name"].split()[0]} projects</h2>'
  else:
   body+=f'<h1>{s["name"]}</h1><p>{s["summary"]}</p>'
- if ids:body+=gallery(ids,limit=len(ids) if s['slug']=='wallpaper' else 12)
- if not ids or s['slug']=='wallpaper':body+='<div class="consultation"><h2>Tell us what you have in mind.</h2><p>Share a photo of your space to discuss colours, materials and a quotation.</p>'+contact(s['enquiry'])+'</div>'
+ if ids:body+=gallery(ids,limit=len(ids) if s['slug'] in ('wallpaper','wood-finishes') else 12)
+ if not ids or s['slug'] in ('wallpaper','wood-finishes'):body+='<div class="consultation"><h2>Tell us what you have in mind.</h2><p>Share a photo of your space to discuss colours, materials and a quotation.</p>'+contact(s['enquiry'])+'</div>'
  body+='</section>'
- write('services/'+s['slug']+'/index.html',page(s['name']+' in Bengaluru',s['summary'],body,'/services/'+s['slug']+'/',s['image'] if 'rate' in s or s['slug']=='wallpaper' else 27))
+ write('services/'+s['slug']+'/index.html',page(s['name']+' in Bengaluru',s['summary'],body,'/services/'+s['slug']+'/',s['image'] if 'rate' in s or s['slug'] in ('wallpaper','wood-finishes') else 27))
 write('projects/index.html',page('Our Work','View our painting, decorative textures and wall-art projects.', '<section class="section wrap page-intro"><h1>Our work</h1><p>Choose a service or open a photo for a closer look.</p>'+gallery(ORDER,True)+'</section>','/projects/'))
 write('404.html',page('Page not found','Explore our services and work.','<section class="section wrap page-intro"><h1>Page not found</h1><p><a class="text-link" href="/">Back to home →</a></p></section>'))
 urls=['/','/services/','/projects/']+[f'/services/{s["slug"]}/' for s in SERVICES]

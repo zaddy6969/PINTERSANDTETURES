@@ -75,8 +75,8 @@
     "slug": "wood-finishes",
     "name": "Wood finishes",
     "short": "Wood finishes",
-    "category": null,
-    "image": null,
+    "category": "wood",
+    "image": 64,
     "heading": "Details that bring<br>a space together.",
     "description": "Explore finishing options for doors, frames and wooden features. Share the existing surface and the appearance you have in mind so we can discuss a suitable approach.",
     "points": [

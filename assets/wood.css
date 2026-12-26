@@ -1,0 +1,19 @@
+/* Eight portraits, a landscape window and four more portraits. */
+.wood-gallery,
+.filters:has([data-filter="wood-finishes"][aria-pressed="true"]) + .photos {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.wood-gallery .photo img,
+.filters:has([data-filter="wood-finishes"][aria-pressed="true"]) + .photos .photo img {
+  height: auto;
+}
+.wood-gallery [data-layout="wide"],
+.filters:has([data-filter="wood-finishes"][aria-pressed="true"]) + .photos [data-layout="wide"] {
+  grid-column: 1 / -1;
+}
+@media (max-width: 800px) {
+  .wood-gallery,
+  .filters:has([data-filter="wood-finishes"][aria-pressed="true"]) + .photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
