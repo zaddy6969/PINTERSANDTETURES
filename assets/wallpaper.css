@@ -1,0 +1,30 @@
+/* Keep the tall wall panels and the three panoramic designs in their own rows. */
+.wallpaper-gallery {
+  display: flex;
+  flex-wrap: wrap;
+}
+.wallpaper-gallery .photo { flex: 1 1 21% }
+.wallpaper-gallery .photo img {
+  height: clamp(228px, 29vw, 360px);
+  object-position: center 44%;
+}
+.wallpaper-gallery .photo[data-layout="wide"] { flex-basis: 30% }
+.wallpaper-gallery .photo[data-layout="wide"] img {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+.filters:has([data-filter="wallpaper"][aria-pressed="true"]) + .photos img {
+  height: auto;
+  aspect-ratio: 1;
+}
+.filters:has([data-filter="wallpaper"][aria-pressed="true"]) + .photos [data-layout="wide"] img {
+  object-fit: contain;
+  background: #f0f1ec;
+}
+@media (max-width: 800px) {
+  .wallpaper-gallery .photo { flex-basis: 45% }
+  .wallpaper-gallery .photo img { height: min(55vw, 368px) }
+  .wallpaper-gallery .photo[data-layout="wide"] { flex-basis: 100% }
+  .wallpaper-gallery .photo:last-child img { height: auto; aspect-ratio: 1 }
+  .wallpaper-gallery .photo > span { font-size: 12px }
+}

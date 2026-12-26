@@ -92,8 +92,8 @@
     "slug": "wallpaper",
     "name": "Wallpaper",
     "short": "Wallpaper",
-    "category": null,
-    "image": null,
+    "category": "wallpaper",
+    "image": 52,
     "heading": "A fresh layer<br>of personality.",
     "description": "Discuss wall coverings for a feature wall or a complete room. Bring a pattern you love, your wall measurements and photographs of the space to start the conversation.",
     "points": [
